@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { MenuItemActions } from "@/components/menu-item-actions";
 import { menuItems } from "@/lib/menu-items";
 import { SiteHeader } from "@/components/site-header";
