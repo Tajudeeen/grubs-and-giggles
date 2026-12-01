@@ -93,7 +93,7 @@ The cart subtotal is the sum of `price * quantity` for all items. There is no ta
 
 ## Motion
 
-Framer Motion is used for the intro, reveal effects, and the homepage scroll story. `src/components/scroll-story.tsx` uses `useScroll` and `useTransform` to link image scale/position, text crossfades, and a progress line to the section's scroll progress. The section falls back to a static three-column story when `useReducedMotion` is active. New motion should remain smooth, should not block access to content, and should honor the user's reduced-motion preference.
+Framer Motion powers the intro, reveal effects, and homepage gallery. The gallery in `src/components/scroll-story.tsx` pins a full-screen viewport while the visitor scrolls through three full-width food and event scenes. Vertical scroll progress drives the horizontal movement of the scene track and progress line, creating a product-shelf-style browsing rhythm adapted from the Plastic reference. When reduced motion is enabled, the same content appears as a static three-column gallery. Keep motion smooth, preserve access to all content, and honor the reduced-motion preference.
 
 ## Image handling
 
