@@ -35,7 +35,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -58,7 +58,7 @@ export function SiteHeader() {
           <Link
             href="/contact"
             aria-label="Contact Grubs and Giggles"
-            className="hidden min-h-12 min-w-[148px] items-center justify-center gap-2 rounded-full bg-[#e97832] px-6 py-3 text-[11px] font-extrabold uppercase tracking-[.08em] !text-white shadow-[0_4px_18px_rgba(0,0,0,.18)] transition-all hover:-translate-y-0.5 hover:bg-[#f18a48] md:inline-flex"
+            className="hidden min-h-12 min-w-[148px] items-center justify-center gap-2 rounded-full bg-[#e97832] px-6 py-3 text-[11px] font-extrabold uppercase tracking-[.08em] !text-white shadow-[0_4px_18px_rgba(0,0,0,.18)] transition-all hover:-translate-y-0.5 hover:bg-[#f18a48] lg:inline-flex"
           >
             <span className="whitespace-nowrap !text-white">Contact us</span>
             <ArrowUpRight size={14} aria-hidden="true" />
@@ -66,7 +66,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/30 bg-white/[.04] transition-colors hover:border-[#f4a16b] md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/30 bg-white/[.04] transition-colors hover:border-[#f4a16b] lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
@@ -83,7 +83,7 @@ export function SiteHeader() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="absolute inset-x-0 top-[88px] border-b border-white/10 bg-[#211c18] px-6 py-5 md:hidden"
+            className="absolute inset-x-0 top-[88px] border-b border-white/10 bg-[#211c18] px-6 py-5 lg:hidden"
             aria-label="Mobile navigation"
           >
             {links.map((link) => (
