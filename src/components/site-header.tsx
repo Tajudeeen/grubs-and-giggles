@@ -58,9 +58,10 @@ export function SiteHeader() {
           <Link
             href="/contact"
             aria-label="Contact Grubs and Giggles"
-            className="hidden items-center gap-3 rounded-full bg-[#fff9f1] px-5 py-3 text-[11px] font-extrabold text-[#211c18] shadow-[0_4px_18px_rgba(0,0,0,.12)] transition-all hover:-translate-y-0.5 hover:bg-[#e97832] hover:text-white md:inline-flex"
+            className="hidden min-h-12 min-w-[148px] items-center justify-center gap-2 rounded-full bg-[#e97832] px-6 py-3 text-[11px] font-extrabold uppercase tracking-[.08em] !text-white shadow-[0_4px_18px_rgba(0,0,0,.18)] transition-all hover:-translate-y-0.5 hover:bg-[#f18a48] md:inline-flex"
           >
-            Contact us <ArrowUpRight size={14} />
+            <span className="whitespace-nowrap !text-white">Contact us</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
           <button
             type="button"
