@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -15,10 +16,11 @@ const links = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="absolute inset-x-0 top-0 z-50">
-      <div className="container-shell flex h-[88px] items-center justify-between border-b border-white/20 text-white">
+      <div className="container-shell flex h-[88px] items-center justify-between border-b border-white/15 text-white backdrop-blur-[2px]">
         <Link href="/" aria-label="Grubs and Giggles home" className="group flex items-center gap-3">
           <span className="grid h-10 w-10 place-items-center rounded-full bg-[#e97832] text-[17px] font-black text-white transition-transform group-hover:rotate-[-9deg]">
             g.
@@ -38,7 +40,7 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-[11px] font-medium text-white/75 transition-colors hover:text-white"
+              className={`relative py-2 text-[11px] font-semibold transition-colors hover:text-white ${pathname === link.href ? "text-white after:absolute after:inset-x-0 after:-bottom-[2px] after:h-px after:bg-[#e97832]" : "text-white/65"}`}
             >
               {link.label}
             </Link>
@@ -49,7 +51,7 @@ export function SiteHeader() {
           <Link
             href="/cart"
             aria-label="Open cart"
-            className="grid h-10 w-10 place-items-center rounded-full border border-white/35 transition-colors hover:bg-white/10"
+            className="grid h-10 w-10 place-items-center rounded-full border border-white/30 bg-white/[.04] transition-all hover:border-[#f4a16b] hover:bg-white/10"
           >
             <ShoppingBag size={16} />
           </Link>
@@ -62,7 +64,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/30 md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/30 bg-white/[.04] transition-colors hover:border-[#f4a16b] md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
@@ -87,7 +89,7 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block border-b border-white/10 py-4 text-sm text-white/85"
+                className={`block border-b border-white/10 py-4 text-sm transition-colors hover:text-[#f4a16b] ${pathname === link.href ? "text-[#f4a16b]" : "text-white/85"}`}
               >
                 {link.label}
               </Link>
