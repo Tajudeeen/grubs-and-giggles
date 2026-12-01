@@ -89,7 +89,7 @@ The 800px finding conflicts with the broader route test, which reported no overf
 - Checkout does not create an order or collect payment.
 - Instagram CDN assets may expire or be restricted. Approved local image assets are recommended before launch.
 
-## Follow-up before release
+## Scroll-linked homepage story\n\nA scroll-driven editorial story was added after the initial QA pass, inspired by the reference at https://www.duocase.lol/. The implementation adapts the reference's scroll-controlled sequence to three Grubs & Giggles story beats. As the visitor scrolls through a sticky viewport, the background photography crossfades, the image gently scales and shifts, the headline/copy transitions, and a progress line advances. A static layout is rendered when reduced motion is requested. This new interaction requires a post-deployment desktop/mobile visual check.\n\n## Follow-up before release
 
 - [ ] Repeat viewport tests around 768px, 800px, 900px, and 1024px after the header breakpoint change.
 - [ ] Confirm the mobile menu opens, closes, and navigates at 390px and 360px.
