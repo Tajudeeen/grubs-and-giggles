@@ -127,6 +127,7 @@ These details were collected from public business listings and profiles for the 
 - [Frontend implementation guide](docs/FRONTEND_GUIDE.md)
 - [Project overview and architecture](docs/PROJECT_OVERVIEW.md)
 - [Content approval and launch checklist](docs/CONTENT_AND_LAUNCH_CHECKLIST.md)
+- [Frontend QA report](docs/QA_REPORT.md)
 
 ## Current limitations
 
