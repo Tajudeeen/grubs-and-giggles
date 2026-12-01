@@ -1,3 +1,46 @@
-import Image from "next/image";import Link from "next/link";import {notFound} from "next/navigation";import {MenuItemActions} from "@/components/menu-item-actions";
-const items=[{slug:"sunny-brunch-board",name:"Sunny brunch board",category:"Brunch",description:"A sample menu concept for the Grubs & Giggles website preview. Final ingredients and allergen details need owner confirmation.",price:8500,image:"https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1200&q=85"},{slug:"garden-fresh-bowl",name:"Garden fresh bowl",category:"Mains",description:"A sample menu concept for the Grubs & Giggles website preview. Final ingredients and allergen details need owner confirmation.",price:6500,image:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=85"},{slug:"comfort-food-plate",name:"Comfort food plate",category:"Mains",description:"A sample menu concept for the Grubs & Giggles website preview. Final ingredients and allergen details need owner confirmation.",price:9000,image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85"},{slug:"sweet-finish",name:"Sweet finish",category:"Desserts",description:"A sample menu concept for the Grubs & Giggles website preview. Final ingredients and allergen details need owner confirmation.",price:4500,image:"https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=85"},{slug:"little-something",name:"Little something",category:"Sides",description:"A sample menu concept for the Grubs & Giggles website preview. Final ingredients and allergen details need owner confirmation.",price:3000,image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85"},{slug:"cool-down",name:"Cool down",category:"Drinks",description:"A sample menu concept for the Grubs & Giggles website preview. Final ingredients and allergen details need owner confirmation.",price:2500,image:"https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=1200&q=85"}];
-export function generateStaticParams(){return items.map(x=>({slug:x.slug}))}export default async function MenuItemPage({params}:{params:Promise<{slug:string}>}){const{slug}=await params;const item=items.find(x=>x.slug===slug);if(!item)notFound();return <main className="min-h-screen bg-[#fff9f1]"><header className="container-shell flex h-20 items-center justify-between"><Link href="/" className="text-sm font-black tracking-tight">grubs <span className="text-[#e97832]">&</span> giggles</Link><Link href="/menu" className="text-xs font-bold text-[#e97832]">← Back to menu</Link></header><div className="container-shell grid gap-10 py-8 pb-20 md:grid-cols-2 md:items-center"><div className="relative aspect-[4/3] overflow-hidden"><Image src={item.image} alt={item.name} fill sizes="(max-width:768px) 100vw,50vw" className="object-cover"/></div><div><span className="eyebrow">{item.category} / menu preview</span><h1 className="display-font mt-5 text-5xl tracking-[-.05em] sm:text-6xl">{item.name}</h1><p className="mt-6 max-w-lg text-sm leading-7 text-[#756d65]">{item.description}</p><p className="mt-7 text-xl font-bold">₦{item.price.toLocaleString("en-NG")}</p><MenuItemActions item={{slug:item.slug,name:item.name,price:item.price,image:item.image}}/><p className="mt-6 text-[10px] leading-5 text-[#958a80]">Sample content only. Pricing, ingredients, allergens and availability are not confirmed.</p></div></div></main>}
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { MenuItemActions } from "@/components/menu-item-actions";
+import { menuItems } from "@/lib/menu-items";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+
+export function generateStaticParams() {
+  return menuItems.map((item) => ({ slug: item.slug }));
+}
+
+export default async function MenuItemPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const item = menuItems.find((entry) => entry.slug === slug);
+  if (!item) notFound();
+
+  return (
+    <main className="min-h-screen bg-[#fff9f1]">
+      <section className="relative overflow-hidden bg-[#211c18] text-white">
+        <SiteHeader />
+        <div className="container-shell pb-12 pt-32 sm:pb-16 sm:pt-36">
+          <Link href="/menu" className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.15em] text-white/65 transition-colors hover:text-[#f4a16b]">
+            <ArrowLeft size={13} /> Back to menu
+          </Link>
+        </div>
+      </section>
+
+      <section className="container-shell grid gap-10 py-10 pb-20 sm:py-14 md:grid-cols-2 md:items-center">
+        <div className="image-zoom relative aspect-[4/3] overflow-hidden rounded-[3px] bg-[#eee2d6]">
+          <Image src={item.image} alt={item.name} fill priority sizes="(max-width:768px) 100vw,50vw" className="object-cover" />
+        </div>
+        <div className="md:py-8">
+          <span className="eyebrow">{item.category} / menu preview</span>
+          <h1 className="display-font mt-5 text-5xl leading-[1.02] tracking-[-.05em] sm:text-6xl">{item.name}</h1>
+          <p className="mt-6 max-w-lg text-sm leading-7 text-[#756d65]">{item.description}</p>
+          <p className="mt-7 text-2xl font-extrabold tracking-tight">₦{item.price.toLocaleString("en-NG")}</p>
+          <MenuItemActions item={{ slug: item.slug, name: item.name, price: item.price, image: item.image }} />
+          <p className="mt-6 border-l-2 border-[#e97832] pl-4 text-[10px] leading-5 text-[#958a80]">Sample content only. Pricing, ingredients, allergens and availability are not confirmed by the business.</p>
+        </div>
+      </section>
+      <SiteFooter />
+    </main>
+  );
+}
