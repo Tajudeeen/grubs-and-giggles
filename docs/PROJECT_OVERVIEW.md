@@ -8,11 +8,12 @@ Grubs & Giggles is a customer-facing website preview for a food and catering bus
 
 1. A branded intro screen introduces the site on the first visit in a browser session.
 2. The homepage introduces the brand and directs visitors to the menu, catering, and contact routes.
-3. The menu lets visitors browse 15 preview products across five categories.
-4. A menu detail page shows an individual item and lets a visitor choose a quantity.
-5. The cart stores selected items in browser local storage and calculates the subtotal.
-6. Checkout is a demonstration screen. It does not send an order or take payment.
-7. Catering, about, contact, and FAQ pages provide supporting information.
+3. A sticky scroll-linked editorial story transitions through three food and event moments. Scroll progress drives the image crossfades, gentle scale/position movement, text transitions, and progress indicator. A static three-column layout is used when reduced motion is enabled.
+4. The menu lets visitors browse 15 preview products across five categories.
+5. A menu detail page shows an individual item and lets a visitor choose a quantity.
+6. The cart stores selected items in browser local storage and calculates the subtotal.
+7. Checkout is a demonstration screen. It does not send an order or take payment.
+8. Catering, about, contact, and FAQ pages provide supporting information.
 
 ## Route inventory
 
