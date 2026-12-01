@@ -93,7 +93,7 @@ The cart subtotal is the sum of `price * quantity` for all items. There is no ta
 
 ## Motion
 
-Framer Motion is used for intro and reveal effects. Some components use `useReducedMotion` to avoid long or unnecessary transitions. New motion should be subtle, should not block access to content, and should honor the user's reduced-motion preference.
+Framer Motion is used for the intro, reveal effects, and the homepage scroll story. `src/components/scroll-story.tsx` uses `useScroll` and `useTransform` to link image scale/position, text crossfades, and a progress line to the section's scroll progress. The section falls back to a static three-column story when `useReducedMotion` is active. New motion should remain smooth, should not block access to content, and should honor the user's reduced-motion preference.
 
 ## Image handling
 
