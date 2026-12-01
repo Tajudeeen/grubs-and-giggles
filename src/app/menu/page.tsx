@@ -77,7 +77,7 @@ export default function MenuPage() {
                 <div className="flex items-start justify-between gap-4 border-b border-black/10 py-5 transition-colors group-hover:border-[#e97832]/60">
                   <div>
                     <h3 className="display-font text-[25px] leading-tight tracking-[-.035em]">{item.name}</h3>
-                    <p className="mt-2 text-[11px] leading-5 text-[#8a7f75]">{item.note}</p>
+                    <p className="mt-2 line-clamp-2 text-[11px] leading-5 text-[#8a7f75]">{item.description}</p>
                   </div>
                   <span className="shrink-0 pt-1 text-xs font-extrabold">₦{item.price.toLocaleString("en-NG")}</span>
                 </div>
