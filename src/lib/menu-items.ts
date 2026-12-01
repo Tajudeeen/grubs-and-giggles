@@ -1,6 +1,6 @@
 import type { CartItem } from "@/lib/cart";
 
-export type MenuProduct = CartItem & {
+export type MenuProduct = Omit<CartItem, "quantity"> & {
   category: "Brunch" | "Mains" | "Sides" | "Desserts" | "Drinks";
   description: string;
 };
