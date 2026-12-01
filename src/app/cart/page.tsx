@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { readCart, writeCart, type CartItem } from "@/lib/cart";
 
@@ -25,10 +25,21 @@ export default function CartPage() {
     setError("");
   }
 
-  const total = useMemo(
-    () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
-    [items],
-  );
+  function changeQuantity(slug: string, amount: number) {
+    const current = readCart();
+    const next = current.map((item) =>
+      item.slug === slug
+        ? { ...item, quantity: Math.max(1, item.quantity + amount) }
+        : item,
+    );
+    save(next);
+  }
+
+  function removeItem(slug: string) {
+    save(readCart().filter((item) => item.slug !== slug));
+  }
+
+  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   return (
     <main className="min-h-screen bg-[#fff9f1]">
@@ -82,19 +93,13 @@ export default function CartPage() {
                   <div className="min-w-0 flex-1">
                     <h2 className="display-font text-lg leading-tight sm:text-xl">{item.name}</h2>
                     <p className="mt-1 text-xs font-semibold">
-                      ₦{item.price.toLocaleString("en-NG")}
+                      ₦{item.price.toLocaleString("en-NG")} each
                     </p>
                     <div className="mt-3 flex flex-wrap items-center gap-2 sm:gap-3">
                       <button
                         type="button"
                         aria-label={`Decrease quantity of ${item.name}`}
-                        onClick={() =>
-                          save(items.map((entry) =>
-                            entry.slug === item.slug
-                              ? { ...entry, quantity: Math.max(1, entry.quantity - 1) }
-                              : entry,
-                          ))
-                        }
+                        onClick={() => changeQuantity(item.slug, -1)}
                         className="grid h-10 w-10 place-items-center rounded-full border border-black/10"
                       >
                         <Minus size={13} />
@@ -105,13 +110,7 @@ export default function CartPage() {
                       <button
                         type="button"
                         aria-label={`Increase quantity of ${item.name}`}
-                        onClick={() =>
-                          save(items.map((entry) =>
-                            entry.slug === item.slug
-                              ? { ...entry, quantity: entry.quantity + 1 }
-                              : entry,
-                          ))
-                        }
+                        onClick={() => changeQuantity(item.slug, 1)}
                         className="grid h-10 w-10 place-items-center rounded-full border border-black/10"
                       >
                         <Plus size={13} />
@@ -119,7 +118,7 @@ export default function CartPage() {
                       <button
                         type="button"
                         aria-label={`Remove ${item.name}`}
-                        onClick={() => save(items.filter((entry) => entry.slug !== item.slug))}
+                        onClick={() => removeItem(item.slug)}
                         className="ml-1 grid h-10 w-10 place-items-center rounded-full text-[#a34e32] hover:bg-[#f2e7db]"
                       >
                         <Trash2 size={14} />
@@ -138,7 +137,9 @@ export default function CartPage() {
               <h2 className="display-font text-2xl">Order summary</h2>
               <div className="mt-6 flex justify-between gap-4 text-xs">
                 <span>Subtotal</span>
-                <span>₦{total.toLocaleString("en-NG")}</span>
+                <span aria-live="polite" aria-atomic="true">
+                  ₦{total.toLocaleString("en-NG")}
+                </span>
               </div>
               <div className="mt-3 flex justify-between gap-4 text-xs text-[#756d65]">
                 <span>Delivery</span>
@@ -147,7 +148,9 @@ export default function CartPage() {
               <div className="my-5 border-t border-black/10" />
               <div className="flex justify-between gap-4 text-sm font-bold">
                 <span>Estimated total</span>
-                <span>₦{total.toLocaleString("en-NG")}</span>
+                <span aria-live="polite" aria-atomic="true">
+                  ₦{total.toLocaleString("en-NG")}
+                </span>
               </div>
               <Link
                 href="/checkout"
