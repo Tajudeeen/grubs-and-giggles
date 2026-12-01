@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MoveUpRight, Phone } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Mail, MoveUpRight, Phone } from "lucide-react";
 
 const exploreLinks = [
   { label: "Menu", href: "/menu" },
@@ -59,6 +59,14 @@ export function SiteFooter() {
               <a href="mailto:grubsandgiggles@gmail.com" className="inline-flex w-fit items-center gap-3 text-sm font-semibold text-white/80 transition-colors hover:text-[#f4a16b]">
                 <Mail size={16} /> grubsandgiggles@gmail.com <MoveUpRight size={12} />
               </a>
+            </div>
+            <div className="mt-7 border-t border-white/10 pt-6">
+              <span className="text-[9px] font-extrabold uppercase tracking-[.2em] text-white/35">Follow Grubs & Giggles</span>
+              <div className="mt-4 flex flex-wrap gap-5">
+                <a href="https://www.instagram.com/grubs_andgiggles/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold text-white/75 transition-colors hover:text-[#f4a16b]"><Instagram size={16} /> Instagram <MoveUpRight size={11} /></a>
+                <a href="https://www.facebook.com/p/Grubs-giggles-61591986261587/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold text-white/75 transition-colors hover:text-[#f4a16b]"><Facebook size={16} /> Facebook <MoveUpRight size={11} /></a>
+              </div>
+              <p className="mt-3 text-[10px] leading-5 text-white/35">Official profiles found online. TikTok profile not yet verified.</p>
             </div>
             <p className="mt-3 text-[10px] leading-5 text-white/35">Contact details sourced from public business listings. Confirm with the business before launch.</p>
           </div>
