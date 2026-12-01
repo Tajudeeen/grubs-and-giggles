@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, MoveUpRight } from "lucide-react";
+import { ArrowUpRight, Instagram, MoveUpRight } from "lucide-react";
 
 const exploreLinks = [
   { label: "Menu", href: "/menu" },
@@ -49,6 +49,21 @@ export function SiteFooter() {
                 </Link>
               ))}
             </div>
+          </div>
+          <div className="col-span-2 border-t border-white/10 pt-6">
+            <span className="text-[9px] font-extrabold uppercase tracking-[.2em] text-white/35">Follow along</span>
+            <a
+              href="https://www.instagram.com/grubsandgiggles/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram, sample handle @grubsandgiggles"
+              className="mt-4 inline-flex items-center gap-3 text-sm font-semibold text-white/80 transition-colors hover:text-[#f4a16b]"
+            >
+              <Instagram size={17} />
+              @grubsandgiggles
+              <MoveUpRight size={12} />
+            </a>
+            <p className="mt-2 text-[10px] leading-5 text-white/35">Sample Instagram handle. Confirm the official account before launch.</p>
           </div>
         </div>
       </div>
