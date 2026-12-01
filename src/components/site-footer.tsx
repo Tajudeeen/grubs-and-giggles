@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Instagram, MoveUpRight } from "lucide-react";
+import { ArrowUpRight, Mail, MoveUpRight, Phone } from "lucide-react";
 
 const exploreLinks = [
   { label: "Menu", href: "/menu" },
@@ -51,19 +51,16 @@ export function SiteFooter() {
             </div>
           </div>
           <div className="col-span-2 border-t border-white/10 pt-6">
-            <span className="text-[9px] font-extrabold uppercase tracking-[.2em] text-white/35">Follow along</span>
-            <a
-              href="https://www.instagram.com/grubsandgiggles/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram, sample handle @grubsandgiggles"
-              className="mt-4 inline-flex items-center gap-3 text-sm font-semibold text-white/80 transition-colors hover:text-[#f4a16b]"
-            >
-              <Instagram size={17} />
-              @grubsandgiggles
-              <MoveUpRight size={12} />
-            </a>
-            <p className="mt-2 text-[10px] leading-5 text-white/35">Sample Instagram handle. Confirm the official account before launch.</p>
+            <span className="text-[9px] font-extrabold uppercase tracking-[.2em] text-white/35">Reach us</span>
+            <div className="mt-5 flex flex-col gap-4">
+              <a href="https://wa.me/2349165913158" target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-3 text-sm font-semibold text-white/80 transition-colors hover:text-[#f4a16b]">
+                <Phone size={16} /> WhatsApp: +234 916 591 3158 <MoveUpRight size={12} />
+              </a>
+              <a href="mailto:grubsandgiggles@gmail.com" className="inline-flex w-fit items-center gap-3 text-sm font-semibold text-white/80 transition-colors hover:text-[#f4a16b]">
+                <Mail size={16} /> grubsandgiggles@gmail.com <MoveUpRight size={12} />
+              </a>
+            </div>
+            <p className="mt-3 text-[10px] leading-5 text-white/35">Contact details sourced from public business listings. Confirm with the business before launch.</p>
           </div>
         </div>
       </div>
