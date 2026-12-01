@@ -17,7 +17,8 @@ A responsive, frontend-first website for Grubs & Giggles, a food and catering br
 - Checkout preview with a clear no-order/no-payment notice.
 - Catering, about, contact, and FAQ pages.
 - WhatsApp, email, Instagram, and Facebook contact links.
-- Motion effects with reduced-motion handling in key animated components.
+- Motion effects with reduced-motion handling, including a scroll-linked editorial food story inspired by the Duo Case reference.
+- A sticky scroll sequence with layered food/event photography, crossfading story beats, gentle image movement, and a progress indicator.
 - SEO metadata and social Open Graph metadata.
 
 ## Technology
@@ -92,6 +93,7 @@ src/
   components/
     inner-page.tsx
     intro-screen.tsx
+    scroll-story.tsx
     menu-item-actions.tsx
     site-footer.tsx
     site-header.tsx
