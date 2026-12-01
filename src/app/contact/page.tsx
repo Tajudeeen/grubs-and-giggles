@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Facebook, Instagram, Mail, MessageCircle, MoveUpRight } from "lucide-react";
 import { InnerPage } from "@/components/inner-page";
 
 export default function ContactPage() {
@@ -33,6 +33,14 @@ export default function ContactPage() {
               <a href="mailto:grubsandgiggles@gmail.com" className="mt-2 inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-[#e97832]">
                 <Mail size={16} /> grubsandgiggles@gmail.com
               </a>
+            </div>
+            <div className="border-t border-black/10 pt-6">
+              <span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#9a8b7f]">Follow Grubs & Giggles</span>
+              <div className="mt-4 flex flex-col gap-4">
+                <a href="https://www.instagram.com/grubs_andgiggles/" target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-2 text-sm font-semibold transition-colors hover:text-[#e97832]"><Instagram size={16} /> Instagram <MoveUpRight size={12} /></a>
+                <a href="https://www.facebook.com/p/Grubs-giggles-61591986261587/" target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-2 text-sm font-semibold transition-colors hover:text-[#e97832]"><Facebook size={16} /> Facebook <MoveUpRight size={12} /></a>
+              </div>
+              <p className="mt-2 text-[10px] text-[#9a8b7f]">TikTok profile not yet verified.</p>
             </div>
             <p className="text-[10px] leading-5 text-[#9a8b7f]">These details were found in public business listings and should be confirmed by the business before launch.</p>
           </div>
