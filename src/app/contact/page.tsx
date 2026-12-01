@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Instagram } from "lucide-react";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 import { InnerPage } from "@/components/inner-page";
 
 export default function ContactPage() {
@@ -11,38 +11,30 @@ export default function ContactPage() {
     <InnerPage
       eyebrow="Contact"
       title="Let's start a conversation."
-      description="Planning a gathering, asking about the menu or just want to say hello? Leave a note in this contact form preview."
+      description="Planning a gathering, asking about the menu or just want to say hello? Reach the team directly or leave a note in this contact form preview."
     >
       <section className="container-shell grid gap-12 py-16 md:grid-cols-[.8fr_1.2fr]">
         <div>
           <span className="eyebrow">We'd love to hear from you</span>
           <h2 className="display-font mt-4 text-4xl">Tell us what you have in mind.</h2>
           <p className="mt-5 text-sm leading-7 text-[#756d65]">
-            For this preview, use the sample contact details below. Replace them with the business's verified details before launch. This form is a frontend demo and doesn't send messages.
+            You can reach Grubs & Giggles using the contact details below. The form is a frontend demo and doesn't send messages.
           </p>
 
           <div className="mt-8 space-y-5 border-t border-black/10 pt-6">
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#9a8b7f]">Sample phone</span>
-              <p className="mt-1 text-sm font-semibold">+234 800 000 0000</p>
-            </div>
-            <div>
-              <span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#9a8b7f]">Sample email</span>
-              <p className="mt-1 text-sm font-semibold">hello@example.com</p>
-            </div>
-            <div>
-              <span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#9a8b7f]">Instagram</span>
-              <a
-                href="https://www.instagram.com/grubsandgiggles/"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-2 inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-[#e97832]"
-              >
-                <Instagram size={16} /> @grubsandgiggles
+              <span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#9a8b7f]">WhatsApp and phone</span>
+              <a href="https://wa.me/2349165913158" target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-[#e97832]">
+                <MessageCircle size={16} /> +234 916 591 3158
               </a>
-              <p className="mt-1 text-[10px] text-[#9a8b7f]">Sample handle. Confirm the official account before launch.</p>
             </div>
-            <p className="text-[10px] text-[#9a8b7f]">All contact details above are temporary demo placeholders.</p>
+            <div>
+              <span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#9a8b7f]">Email</span>
+              <a href="mailto:grubsandgiggles@gmail.com" className="mt-2 inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-[#e97832]">
+                <Mail size={16} /> grubsandgiggles@gmail.com
+              </a>
+            </div>
+            <p className="text-[10px] leading-5 text-[#9a8b7f]">These details were found in public business listings and should be confirmed by the business before launch.</p>
           </div>
         </div>
 
