@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowUpRight, ShoppingBag, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
 import { InnerPage } from "@/components/inner-page";
 import { menuItems } from "@/lib/menu-items";
 
@@ -50,7 +51,14 @@ export default function MenuPage() {
 
         <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((item, index) => (
-            <Link key={item.slug} href={`/menu/${item.slug}`} className="group block focus-visible:outline-none">
+            <motion.div
+              key={item.slug}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.12 }}
+              transition={{ duration: 0.55, delay: (index % 3) * 0.07, ease: [0.22, 1, 0.36, 1] }}
+            >
+            <Link href={`/menu/${item.slug}`} className="group block focus-visible:outline-none">
               <article className="h-full">
                 <div className="image-zoom relative aspect-[4/3] overflow-hidden rounded-[3px] bg-[#eee2d6]">
                   <Image
@@ -75,6 +83,7 @@ export default function MenuPage() {
                 </div>
               </article>
             </Link>
+            </motion.div>
           ))}
         </div>
 
