@@ -5,21 +5,13 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowUpRight, ShoppingBag, Sparkles } from "lucide-react";
 import { InnerPage } from "@/components/inner-page";
-
-const items = [
-  { slug: "sunny-brunch-board", name: "Sunny brunch board", category: "Brunch", note: "A sample menu concept for the site preview.", price: 8500, image: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85" },
-  { slug: "garden-fresh-bowl", name: "Garden fresh bowl", category: "Mains", note: "A sample menu concept for the site preview.", price: 6500, image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85" },
-  { slug: "comfort-food-plate", name: "Comfort food plate", category: "Mains", note: "A sample menu concept for the site preview.", price: 9000, image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" },
-  { slug: "sweet-finish", name: "Sweet finish", category: "Desserts", note: "A sample menu concept for the site preview.", price: 4500, image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85" },
-  { slug: "little-something", name: "Little something", category: "Sides", note: "A sample menu concept for the site preview.", price: 3000, image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" },
-  { slug: "cool-down", name: "Cool down", category: "Drinks", note: "A sample menu concept for the site preview.", price: 2500, image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85" },
-];
+import { menuItems } from "@/lib/menu-items";
 
 const categories = ["All", "Brunch", "Mains", "Sides", "Desserts", "Drinks"];
 
 export default function MenuPage() {
   const [active, setActive] = useState("All");
-  const shown = useMemo(() => active === "All" ? items : items.filter((item) => item.category === active), [active]);
+  const shown = useMemo(() => active === "All" ? menuItems : menuItems.filter((item) => item.category === active), [active]);
 
   return (
     <InnerPage
@@ -32,7 +24,7 @@ export default function MenuPage() {
           <div>
             <span className="eyebrow">A taste of what’s possible</span>
             <h2 className="display-font mt-3 text-3xl tracking-[-.04em] sm:text-4xl">Made to make you hungry.</h2>
-            <p className="mt-2 text-xs leading-6 text-[#756d65]">Sample content only. Final menu coming soon.</p>
+            <p className="mt-2 text-xs leading-6 text-[#756d65]">15 sample dishes across five categories. Final menu and prices will be confirmed with the business.</p>
           </div>
           <Link href="/cart" className="inline-flex w-fit items-center gap-2 rounded-full border border-black/10 bg-white/60 px-5 py-3 text-xs font-bold transition-colors hover:border-[#e97832] hover:bg-white">
             <ShoppingBag size={15} /> View cart <ArrowUpRight size={13} />
@@ -90,7 +82,7 @@ export default function MenuPage() {
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#e97832] text-white"><Sparkles size={18} /></span>
           <div>
             <p className="text-xs font-bold">A quick note about this preview</p>
-            <p className="mt-1 max-w-3xl text-[11px] leading-6 text-[#756d65]">All item names, images and prices are sample content. They must be replaced or approved by the business before the site accepts real orders.</p>
+            <p className="mt-1 max-w-3xl text-[11px] leading-6 text-[#756d65]">All 15 dishes, descriptions, images and prices are illustrative examples for this preview. The business must approve or replace them before the site accepts real orders.</p>
           </div>
         </div>
       </section>
