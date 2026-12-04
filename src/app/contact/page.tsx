@@ -59,7 +59,7 @@ export default function ContactPage() {
               <label className="block text-xs font-semibold">Email address<input required type="email" className="form-field mt-2" placeholder="you@example.com" /></label>
               <label className="block text-xs font-semibold">What&apos;s this about?<select className="form-field mt-2"><option>General enquiry</option><option>Catering</option><option>Menu question</option><option>Feedback</option></select></label>
               <label className="block text-xs font-semibold">Your message<textarea required rows={5} className="form-field mt-2" placeholder="Write your message..." /></label>
-              <button className="rounded-full bg-[#8d2948] px-7 py-4 text-xs font-bold text-white">Preview message</button>
+              <button className="rounded-full bg-[#5b1026] px-7 py-4 text-xs font-bold !text-white hover:bg-[#390a19]">Preview message</button>
               <p className="text-[10px] text-[#927b82]">Demo only. No personal information is stored or sent.</p>
             </form>
           )}
