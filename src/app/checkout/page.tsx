@@ -31,7 +31,7 @@ export default function CheckoutPage() {
           </p>
           <Link
             href="/menu"
-            className="mt-8 inline-flex min-h-12 items-center rounded-full bg-[#8d2948] px-6 py-4 text-xs font-bold text-white"
+            className="mt-8 inline-flex min-h-12 items-center rounded-full bg-[#5b1026] px-6 py-4 text-xs font-bold !text-white hover:bg-[#390a19]"
           >
             Back to menu
           </Link>
@@ -109,7 +109,7 @@ export default function CheckoutPage() {
               </label>
               <button
                 type="submit"
-                className="min-h-12 rounded-full bg-[#8d2948] px-7 py-4 text-xs font-bold text-white"
+                className="min-h-12 rounded-full bg-[#5b1026] px-7 py-4 text-xs font-bold !text-white hover:bg-[#390a19]"
               >
                 Preview checkout
               </button>
