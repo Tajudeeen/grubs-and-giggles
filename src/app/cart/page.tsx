@@ -42,12 +42,12 @@ export default function CartPage() {
   const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   return (
-    <main className="min-h-screen bg-[#fff9f1]">
+    <main className="min-h-screen bg-[#fff8f5]">
       <header className="container-shell flex h-20 items-center justify-between">
         <Link href="/" className="text-sm font-black tracking-tight">
-          grubs <span className="text-[#e97832]">&</span> giggles
+          grubs <span className="text-[#8d2948]">&</span> giggles
         </Link>
-        <Link href="/menu" className="text-xs font-bold text-[#e97832]">
+        <Link href="/menu" className="text-xs font-bold text-[#8d2948]">
           Continue browsing
         </Link>
       </header>
@@ -55,20 +55,20 @@ export default function CartPage() {
       <section className="container-shell pb-24 pt-12">
         <span className="eyebrow">Your selection</span>
         <h1 className="display-font mt-4 text-5xl tracking-[-.05em] sm:text-6xl">Your cart.</h1>
-        <p className="mt-3 text-sm text-[#756d65]">Take a look at what you&apos;ve picked.</p>
+        <p className="mt-3 text-sm text-[#80616a]">Take a look at what you&apos;ve picked.</p>
 
         {!ready ? (
           <p className="py-20 text-sm" role="status">Loading your cart…</p>
         ) : items.length === 0 ? (
           <div className="mt-12 border border-dashed border-black/15 px-6 py-16 text-center">
-            <ShoppingBag className="mx-auto text-[#e97832]" size={28} />
+            <ShoppingBag className="mx-auto text-[#8d2948]" size={28} />
             <h2 className="display-font mt-5 text-3xl">Your cart is taking a breather.</h2>
-            <p className="mt-2 text-sm text-[#756d65]">
+            <p className="mt-2 text-sm text-[#80616a]">
               Browse the menu preview and add something you like.
             </p>
             <Link
               href="/menu"
-              className="mt-7 inline-flex min-h-12 items-center rounded-full bg-[#e97832] px-6 py-4 text-xs font-bold text-white"
+              className="mt-7 inline-flex min-h-12 items-center rounded-full bg-[#8d2948] px-6 py-4 text-xs font-bold text-white"
             >
               Explore menu
             </Link>
@@ -119,7 +119,7 @@ export default function CartPage() {
                         type="button"
                         aria-label={`Remove ${item.name}`}
                         onClick={() => removeItem(item.slug)}
-                        className="ml-1 grid h-10 w-10 place-items-center rounded-full text-[#a34e32] hover:bg-[#f2e7db]"
+                        className="ml-1 grid h-10 w-10 place-items-center rounded-full text-[#8d2948] hover:bg-[#f3e5e7]"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -130,10 +130,10 @@ export default function CartPage() {
                   </span>
                 </article>
               ))}
-              {error && <p role="alert" className="text-xs text-[#a34e32]">{error}</p>}
+              {error && <p role="alert" className="text-xs text-[#8d2948]">{error}</p>}
             </div>
 
-            <aside className="h-fit bg-[#f2e7db] p-6">
+            <aside className="h-fit bg-[#f3e5e7] p-6">
               <h2 className="display-font text-2xl">Order summary</h2>
               <div className="mt-6 flex justify-between gap-4 text-xs">
                 <span>Subtotal</span>
@@ -141,7 +141,7 @@ export default function CartPage() {
                   ₦{total.toLocaleString("en-NG")}
                 </span>
               </div>
-              <div className="mt-3 flex justify-between gap-4 text-xs text-[#756d65]">
+              <div className="mt-3 flex justify-between gap-4 text-xs text-[#80616a]">
                 <span>Delivery</span>
                 <span>Calculated later</span>
               </div>
@@ -154,11 +154,11 @@ export default function CartPage() {
               </div>
               <Link
                 href="/checkout"
-                className="mt-7 flex min-h-12 items-center justify-center rounded-full bg-[#e97832] px-5 py-4 text-center text-xs font-bold text-white"
+                className="mt-7 flex min-h-12 items-center justify-center rounded-full bg-[#8d2948] px-5 py-4 text-center text-xs font-bold text-white"
               >
                 Continue to checkout
               </Link>
-              <p className="mt-4 text-[10px] leading-5 text-[#8a7f75]">
+              <p className="mt-4 text-[10px] leading-5 text-[#927b82]">
                 Frontend preview only. No order is sent and no payment is collected.
               </p>
             </aside>
