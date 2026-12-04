@@ -23,7 +23,7 @@ export default function MenuPage() {
         <div className="mb-9 flex flex-col gap-5 border-b border-[#5b1026]/15 pb-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="eyebrow">Find your favourite</span>
-            <h2 className="display-font mt-3 text-3xl tracking-[-.04em] sm:text-4xl">What's calling your name?</h2>
+            <h2 className="display-font mt-3 text-3xl tracking-[-.04em] sm:text-4xl">What is calling your name?</h2>
             <p className="mt-2 text-xs leading-6 text-[#76515c]">23 menu items across four categories.</p>
           </div>
           <Link href="/cart" className="inline-flex w-fit items-center gap-2 rounded-full border border-[#5b1026]/20 bg-[#fff9e9] px-5 py-3 text-xs font-bold text-[#5b1026] transition-colors hover:bg-[#ffdc36]">
