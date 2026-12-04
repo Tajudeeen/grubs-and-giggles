@@ -33,7 +33,7 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-3">
           <Link href="/cart" aria-label="Open cart" className="grid h-10 w-10 place-items-center rounded-full border border-white/35 bg-white/[.05] transition-all hover:border-[#ead1d8] hover:bg-white/10"><ShoppingBag size={16} /></Link>
-          <Link href="/contact" aria-label="Contact Grubs and Giggles" className="hidden min-h-12 min-w-[148px] items-center justify-center gap-2 rounded-full bg-[#fff8f5] px-6 py-3 text-[11px] font-extrabold uppercase tracking-[.08em] !text-[#5b1026] shadow-[0_4px_18px_rgba(0,0,0,.18)] transition-all hover:-translate-y-0.5 hover:bg-[#b86c82] lg:inline-flex"><span className="whitespace-nowrap">Contact us</span><ArrowUpRight size={14} aria-hidden="true" /></Link>
+          <Link href="/contact" aria-label="Contact Grubs and Giggles" className="hidden min-h-12 min-w-[148px] items-center justify-center gap-2 rounded-full bg-[#fff8f5] px-6 py-3 text-[11px] font-extrabold uppercase tracking-[.08em] !text-[#390a19] shadow-[0_4px_18px_rgba(0,0,0,.18)] transition-all hover:-translate-y-0.5 hover:bg-[#ead1d8] hover:!text-[#390a19] lg:inline-flex"><span className="whitespace-nowrap">Contact us</span><ArrowUpRight size={14} aria-hidden="true" /></Link>
           <button type="button" onClick={() => setOpen((value) => !value)} className="grid h-11 w-11 place-items-center rounded-full border border-white/30 bg-white/[.04] transition-colors hover:border-[#ead1d8] lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation">{open ? <X size={19} /> : <Menu size={19} />}</button>
         </div>
       </div>
