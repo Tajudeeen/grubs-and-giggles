@@ -68,7 +68,7 @@ export default function CartPage() {
             </p>
             <Link
               href="/menu"
-              className="mt-7 inline-flex min-h-12 items-center rounded-full bg-[#8d2948] px-6 py-4 text-xs font-bold text-white"
+              className="mt-7 inline-flex min-h-12 items-center rounded-full bg-[#5b1026] px-6 py-4 text-xs font-bold !text-white hover:bg-[#390a19]"
             >
               Explore menu
             </Link>
@@ -154,7 +154,7 @@ export default function CartPage() {
               </div>
               <Link
                 href="/checkout"
-                className="mt-7 flex min-h-12 items-center justify-center rounded-full bg-[#8d2948] px-5 py-4 text-center text-xs font-bold text-white"
+                className="mt-7 flex min-h-12 items-center justify-center rounded-full bg-[#5b1026] px-5 py-4 text-center text-xs font-bold !text-white hover:bg-[#390a19]"
               >
                 Continue to checkout
               </Link>
