@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --cream: #fff8e7;
-  --ink: #481020;
-  --orange: #f2ad16;
-  --peach: #ffdf57;
-  --muted: #76515c;
-  --line: rgba(72, 16, 32, .14);
-  --surface: #f8e8b4;
-  --brand-yellow: #ffdc36;
-  --brand-gold: #f2b51b;
+  color-scheme: light;
+
+  --cream: #fff8f5;
+  --ink: #451322;
+  --orange: #8d2948;
+  --peach: #ead1d8;
+  --muted: #80616a;
+  --line: rgba(69, 19, 34, .13);
+  --surface: #f3e5e7;
+  --brand-yellow: #ead1d8;
+  --brand-gold: #a85b70;
   --brand-burgundy: #5b1026;
   --brand-deep: #390a19;
   --font-body: var(--font-dm-sans), sans-serif;
@@ -19,7 +21,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-::selection { background: var(--brand-yellow); color: var(--brand-burgundy); }
+::selection { background: #ead1d8; color: var(--brand-burgundy); }
 a { color: inherit; text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; }
@@ -36,7 +38,7 @@ img { user-select: none; }
 .image-zoom img { transition: transform .8s cubic-bezier(.2, .75, .25, 1); }
 .image-zoom:hover img { transform: scale(1.045); }
 .form-field { display: block; width: 100%; border: 1px solid rgba(72, 16, 32, .18); background: var(--cream); padding: 14px 15px; color: var(--ink); font: inherit; font-size: 13px; outline: none; transition: border-color .2s ease, box-shadow .2s ease; }
-.form-field:focus { border-color: var(--brand-gold); box-shadow: 0 0 0 3px rgba(242, 181, 27, .15); }
+.form-field:focus { border-color: var(--brand-gold); box-shadow: 0 0 0 3px rgba(168, 91, 112, .14); }
 .form-field::placeholder { color: #a58a82; }
 .intro-grain { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"); }
 @media (max-width: 700px) { .container-shell { width: min(100% - 36px, 1280px); } .section-pad { padding-block: 76px; } }
