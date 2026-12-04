@@ -22,16 +22,16 @@ export default function CheckoutPage() {
 
   if (submitted) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#fff9f1] px-6 text-center">
+      <main className="grid min-h-screen place-items-center bg-[#fff8f5] px-6 text-center">
         <div>
           <span className="eyebrow">Preview complete</span>
           <h1 className="display-font mt-5 text-5xl">You&apos;re all set.</h1>
-          <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[#756d65]">
+          <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[#80616a]">
             This checkout is a frontend demonstration. No order was placed and no payment was taken.
           </p>
           <Link
             href="/menu"
-            className="mt-8 inline-flex min-h-12 items-center rounded-full bg-[#e97832] px-6 py-4 text-xs font-bold text-white"
+            className="mt-8 inline-flex min-h-12 items-center rounded-full bg-[#8d2948] px-6 py-4 text-xs font-bold text-white"
           >
             Back to menu
           </Link>
@@ -41,12 +41,12 @@ export default function CheckoutPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#fff9f1]">
+    <main className="min-h-screen bg-[#fff8f5]">
       <header className="container-shell flex h-20 items-center justify-between">
         <Link href="/" className="text-sm font-black">
-          grubs <span className="text-[#e97832]">&</span> giggles
+          grubs <span className="text-[#8d2948]">&</span> giggles
         </Link>
-        <Link href="/cart" className="text-xs font-bold text-[#e97832]">
+        <Link href="/cart" className="text-xs font-bold text-[#8d2948]">
           ← Back to cart
         </Link>
       </header>
@@ -55,14 +55,14 @@ export default function CheckoutPage() {
         <div>
           <span className="eyebrow">Almost there</span>
           <h1 className="display-font mt-4 text-5xl">Checkout.</h1>
-          <p className="mt-3 text-sm text-[#756d65]">
+          <p className="mt-3 text-sm text-[#80616a]">
             Enter sample details to preview the checkout experience.
           </p>
 
           {items.length === 0 ? (
-            <div className="mt-8 bg-[#f2e7db] p-6 text-sm">
+            <div className="mt-8 bg-[#f3e5e7] p-6 text-sm">
               Your cart is empty.{" "}
-              <Link href="/menu" className="font-bold text-[#e97832]">
+              <Link href="/menu" className="font-bold text-[#8d2948]">
                 Browse the menu
               </Link>
               .
@@ -109,7 +109,7 @@ export default function CheckoutPage() {
               </label>
               <button
                 type="submit"
-                className="min-h-12 rounded-full bg-[#e97832] px-7 py-4 text-xs font-bold text-white"
+                className="min-h-12 rounded-full bg-[#8d2948] px-7 py-4 text-xs font-bold text-white"
               >
                 Preview checkout
               </button>
@@ -120,7 +120,7 @@ export default function CheckoutPage() {
           )}
         </div>
 
-        <aside className="h-fit bg-[#f2e7db] p-6">
+        <aside className="h-fit bg-[#f3e5e7] p-6">
           <h2 className="display-font text-2xl">Your order</h2>
           {items.map((item) => (
             <div key={item.slug} className="mt-4 flex justify-between gap-4 text-xs">
