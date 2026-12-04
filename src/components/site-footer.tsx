@@ -24,7 +24,7 @@ export function SiteFooter() {
           <span className="eyebrow !text-[#ead1d8]">The next good thing starts here</span>
           <h2 className="display-font mt-5 max-w-[620px] text-[clamp(2.5rem,5vw,4.3rem)] leading-[1.04] tracking-[-.05em]">Got a moment worth making delicious?</h2>
           <p className="mt-5 max-w-md text-sm leading-7 text-white/55">Explore the menu preview, plan a gathering or get in touch with the Grubs & Giggles team.</p>
-          <Link href="/contact" className="group mt-8 inline-flex items-center gap-3 rounded-full bg-[#fff8f5] px-6 py-4 text-[11px] font-bold text-[#5b1026] transition-all hover:-translate-y-0.5 hover:bg-[#a85b70]">
+          <Link href="/contact" className="group mt-8 inline-flex items-center gap-3 rounded-full bg-[#fff8f5] px-6 py-4 text-[11px] font-bold !text-[#390a19] transition-all hover:-translate-y-0.5 hover:bg-[#ead1d8]">
             Contact us <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
           </Link>
         </div>
